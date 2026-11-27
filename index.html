@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07050c">
+<title>GARIMA ✦ A Celestial Tribute</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cinzel+Decorative:wght@700;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+
+<canvas id="bgCanvas" aria-hidden="true"></canvas>
+<div class="ambient-glow" id="ambientGlow" aria-hidden="true"></div>
+<div class="film-grain" aria-hidden="true"></div>
+<div class="luxury-frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<div id="lightSweep" aria-hidden="true"></div>
+<canvas id="fxCanvas" aria-hidden="true"></canvas>
+<div id="cursorRing" aria-hidden="true"></div>
+
+<!-- =================================================================
+     INTRO GATE: PULL-BACK CUPID'S BOW & SPLIT-OPEN CRYSTAL HEART
+     ================================================================= -->
+<section id="gate" aria-label="Cupid Arrow Unlock Screen">
+  <div class="gate-eyebrow">A Celestial Tribute Crafted Exclusively For</div>
+  <div class="gate-title">GARIMA</div>
+
+  <div class="archery-arena" id="archeryArena" role="button" tabindex="0" aria-label="Pull bow or tap to shoot Cupid's arrow into Garima's heart">
+    <svg id="archerySvg" viewBox="0 0 600 300" aria-hidden="true">
+      <defs>
+        <linearGradient id="gBow" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#fff6dd"/>
+          <stop offset="50%" stop-color="#f5d799"/>
+          <stop offset="100%" stop-color="#c48a32"/>
+        </linearGradient>
+        <linearGradient id="gShaft" x1="0%" y1="0%" x2="100%" y2="0%" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#ff7aa2"/>
+          <stop offset="55%" stop-color="#f5d799"/>
+          <stop offset="100%" stop-color="#ffffff"/>
+        </linearGradient>
+        <radialGradient id="gHeart" cx="38%" cy="30%" r="72%">
+          <stop offset="0%" stop-color="#ffb8d2"/>
+          <stop offset="38%" stop-color="#ff387d"/>
+          <stop offset="82%" stop-color="#9e0843"/>
+          <stop offset="100%" stop-color="#570024"/>
+        </radialGradient>
+        <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+          <feGaussianBlur stdDeviation="6" result="b"/>
+          <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+
+      <path id="aimArc" d="M165 150 Q300 132 415 150" fill="none" stroke="rgba(245,215,153,0.45)" stroke-width="1.8" stroke-dasharray="5 7"/>
+
+      <g class="heart-halo">
+        <circle cx="435" cy="150" r="96" fill="none" stroke="rgba(245,215,153,0.3)" stroke-width="1" stroke-dasharray="4 8"/>
+        <circle cx="435" cy="150" r="112" fill="none" stroke="rgba(255,94,148,0.24)" stroke-width="1"/>
+        <circle cx="435" cy="38" r="3.5" fill="#fff2ce"/>
+        <circle cx="547" cy="150" r="3" fill="#ff7aa2"/>
+        <circle cx="435" cy="262" r="3.5" fill="#f5d799"/>
+      </g>
+
+      <g class="heart-pulse-group" id="heartGroup" filter="url(#softGlow)">
+        <path class="heart-left-half" d="M435.5 212 C435.5 212 365 170 365 126 C365 101 384 85 405 85 C418 85 429 93 435.5 103 L435.5 212 Z" fill="url(#gHeart)"/>
+        <path class="heart-left-half" d="M435 212 C435 212 365 170 365 126 C365 101 384 85 405 85 C418 85 429 93 435 103" fill="none" stroke="#f5d799" stroke-width="2.4" stroke-linecap="round"/>
+        <path class="heart-right-half" d="M434.5 212 C434.5 212 505 170 505 126 C505 101 486 85 465 85 C452 85 441 93 434.5 103 L434.5 212 Z" fill="url(#gHeart)"/>
+        <path class="heart-right-half" d="M435 212 C435 212 505 170 505 126 C505 101 486 85 465 85 C452 85 441 93 435 103" fill="none" stroke="#f5d799" stroke-width="2.4" stroke-linecap="round"/>
+        <path class="heart-left-half" d="M384 114 C379 124 380 137 387 148" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="3.2" stroke-linecap="round"/>
+        <text x="435" y="156" text-anchor="middle" fill="#fff8ee" font-family="'Alex Brush', cursive" font-size="38" style="text-shadow:0 2px 12px rgba(80,0,30,0.9)">Garima</text>
+      </g>
+
+      <g id="bowGroup" filter="url(#softGlow)">
+        <path id="bowStringPath" d="M110 68 L110 150 L110 232" fill="none" stroke="#fff2ce" stroke-width="1.8"/>
+        <path d="M110 68 C164 82 178 118 178 150 C178 182 164 218 110 232" fill="none" stroke="url(#gBow)" stroke-width="6.5" stroke-linecap="round"/>
+        <circle cx="110" cy="68" r="4.5" fill="#fff6dd"/>
+        <circle cx="110" cy="232" r="4.5" fill="#fff6dd"/>
+        <circle cx="178" cy="150" r="6" fill="#ff5e94" stroke="#fff6dd" stroke-width="1.8"/>
+      </g>
+
+      <g id="arrowGroup" filter="url(#softGlow)">
+        <path d="M84 150 L106 138 L99 150 L106 162 Z" fill="#ff5e94" stroke="#fff2ce" stroke-width="1"/>
+        <path d="M98 150 L116 140 L110 150 L116 160 Z" fill="#f5d799"/>
+        <rect x="98" y="148" width="128" height="4" rx="2" fill="url(#gShaft)"/>
+        <path d="M248 150 L220 138 C225 145 225 155 220 162 Z" fill="#fff2ce" stroke="#f5d799" stroke-width="1.2"/>
+        <circle cx="229" cy="150" r="2.6" fill="#ff387d"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="gate-controls">
+    <div class="tension-pill" id="tensionLabel">DRAG BOW BACK OR TAP BELOW TO SHOOT</div>
+    <button class="luxury-btn" id="shootBtn">Shoot Arrow Into Heart 💘</button>
+    <p class="gate-hint">Pierce the glowing heart with Cupid's golden arrow to unlock Garima's world of admiration ✨</p>
+  </div>
+</section>
+
+<!-- =================================================================
+     TOP BAR & CHAPTER DOCK
+     ================================================================= -->
+<header class="topbar">
+  <div class="brand-mark"><span class="brand-gem"></span>GARIMA</div>
+  <div class="chapter-badge" id="chapterBadge">01 / 14 · THE PROLOGUE</div>
+  <button class="sound-btn" id="soundBtn" aria-label="Toggle ambient music">
+    <span class="bars"><i></i><i></i><i></i><i></i></span>
+    <span id="soundLabel">Sound OFF</span>
+  </button>
+</header>
+
+<nav class="dock" aria-label="Chapter navigation">
+  <button class="dock-arrow" id="prevBtn" aria-label="Previous chapter">←</button>
+  <div class="dock-dots" id="dockDots"></div>
+  <button class="dock-arrow" id="nextBtn" aria-label="Next chapter">→</button>
+</nav>
+
+<!-- =================================================================
+     14 BESPOKE INTERACTIVE CHAPTERS (100% ABOUT GARIMA)
+     ================================================================= -->
+<main id="stage">
+
+  <!-- CH 1: Magazine Editorial Hero -->
+  <section class="chapter" data-ch="1" data-title="THE PROLOGUE" data-glow-a="rgba(255,94,148,0.18)" data-glow-b="rgba(245,215,153,0.16)">
+    <div class="ch-wrap hero-grid">
+      <div>
+        <div class="kicker">EXCLUSIVE EDITION · ONLY FOR HER</div>
+        <div class="script-h">Dearest Garima</div>
+        <h1 class="display-h">A World Written Solely In Your Praise</h1>
+        <p class="prose" style="margin-top:14px">
+          Some people pass through life quietly, and then there is <b>Garima</b> — whose grace, warmth, and effortless radiance turn ordinary moments into unforgettable art.
+        </p>
+        <p class="prose" style="margin-top:10px;color:var(--gold-bright)">
+          Every chapter ahead is a different way of celebrating just how rare, luminous, and extraordinary you are.
+        </p>
+        <button class="luxury-btn" style="margin-top:22px" onclick="go(2)">Explore Her Magic →</button>
+      </div>
+      <div class="hero-crest">
+        <div class="crest-ring"></div>
+        <div class="crest-ring inner"></div>
+        <div class="crest-core">
+          <div class="crest-letter">G</div>
+          <div class="crest-sub">PURE GRACE</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CH 2: 3D Flip Admiration Cards -->
+  <section class="chapter" data-ch="2" data-title="FOUR FACETS" data-glow-a="rgba(218,90,255,0.16)" data-glow-b="rgba(255,94,148,0.16)">
+    <div class="ch-wrap" style="text-align:center">
+      <div class="kicker">INTERACTIVE · TAP EACH CARD TO FLIP</div>
+      <h1 class="display-h">Four Things That Make Garima Unmatched</h1>
+      <div class="flip-grid">
+        <div class="flip-card" onclick="flipCard(this)" role="button" tabindex="0">
+          <div class="flip-inner">
+            <div class="flip-face flip-front"><div class="f-icon">✨</div><h3>Her Smile</h3><span>Tap to reveal</span></div>
+            <div class="flip-face flip-back"><p>"Jab Garima muskurati hai, lagta hai poori shaam roshan ho gayi ho."</p><small>Pure Sunshine</small></div>
+          </div>
+        </div>
+        <div class="flip-card" onclick="flipCard(this)" role="button" tabindex="0">
+          <div class="flip-inner">
+            <div class="flip-face flip-front"><div class="f-icon">🌙</div><h3>Her Eyes</h3><span>Tap to reveal</span></div>
+            <div class="flip-face flip-back"><p>"Expressive, deep, and sparkling — her eyes speak poetry without a single word."</p><small>Starlight Gaze</small></div>
+          </div>
+        </div>
+        <div class="flip-card" onclick="flipCard(this)" role="button" tabindex="0">
+          <div class="flip-inner">
+            <div class="flip-face flip-front"><div class="f-icon">👑</div><h3>Her Grace</h3><span>Tap to reveal</span></div>
+            <div class="flip-face flip-back"><p>"Simplicity turns into timeless royalty the very moment Garima carries it."</p><small>Effortless Class</small></div>
+          </div>
+        </div>
+        <div class="flip-card" onclick="flipCard(this)" role="button" tabindex="0">
+          <div class="flip-inner">
+            <div class="flip-face flip-front"><div class="f-icon">💖</div><h3>Her Heart</h3><span>Tap to reveal</span></div>
+            <div class="flip-face flip-back"><p>"Even brighter than her outer beauty is her pure, gentle, golden heart."</p><small>24K Soul</small></div>
+          </div>
+        </div>
+      </div>
+      <p id="flipStatus" style="margin-top:14px;font-size:12px;letter-spacing:2px;color:var(--gold)">0 of 4 facets discovered</p>
+      <button class="luxury-btn" style="margin-top:14px" onclick="go(3)">Scratch Hidden Shayari ✨</button>
+    </div>
+  </section>
+
+  <!-- CH 3: Gold-Foil Scratch Card Shayari -->
+  <section class="chapter" data-ch="3" data-title="HIDDEN SHAYARI" data-glow-a="rgba(245,215,153,0.18)" data-glow-b="rgba(255,94,148,0.14)">
+    <div class="ch-wrap" style="text-align:center">
+      <div class="kicker">INTERACTIVE · RUB THE GOLD FOIL</div>
+      <h1 class="display-h">Uncover A Shayari Written For Garima</h1>
+      <div class="scratch-shell">
+        <div class="shayari">
+          "Khuda ne bhi kitni fursat mein tarasha hai tujhe,<br>
+          Sadgi, noor aur nazakat se sajaya hai tujhe,<br>
+          Log dhoondhte rehte hain chaand ko aasmaan mein,<br>
+          Aur zameen par Garima ke roop mein paya hai tujhe." ✨
+        </div>
+        <canvas id="scratchCanvas" aria-label="Scratch off gold foil to reveal shayari"></canvas>
+      </div>
+      <div class="action-row">
+        <button class="luxury-btn" onclick="clearScratch()">Reveal Full Shayari ✨</button>
+        <button class="luxury-btn" onclick="go(4)">Connect Her Stars 🌌</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CH 4: Star Constellation Drawer -->
+  <section class="chapter" data-ch="4" data-title="HER CONSTELLATION" data-glow-a="rgba(126,232,250,0.14)" data-glow-b="rgba(167,112,239,0.18)">
+    <div class="ch-wrap" style="text-align:center">
+      <div class="kicker">INTERACTIVE · TAP THE GLOWING STARS</div>
+      <h1 class="display-h">Even The Night Sky Admires Garima</h1>
+      <div class="constellation-box">
+        <svg id="constSvg" viewBox="0 0 740 280">
+          <line class="c-line" id="cl0" x1="150" y1="205" x2="215" y2="95"/>
+          <line class="c-line" id="cl1" x1="215" y1="95" x2="295" y2="165"/>
+          <line class="c-line" id="cl2" x1="295" y1="165" x2="370" y2="62"/>
+          <line class="c-line" id="cl3" x1="370" y1="62" x2="445" y2="165"/>
+          <line class="c-line" id="cl4" x1="445" y1="165" x2="525" y2="95"/>
+          <line class="c-line" id="cl5" x1="525" y1="95" x2="590" y2="205"/>
+          <line class="c-line" id="cl6" x1="590" y1="205" x2="150" y2="205"/>
+          <g class="c-star" onclick="tapStar(0)" transform="translate(150,205)"><circle r="16" fill="rgba(245,215,153,0.16)"/><circle r="6" fill="#fff2ce"/></g>
+          <g class="c-star" onclick="tapStar(1)" transform="translate(215,95)"><circle r="16" fill="rgba(255,94,148,0.2)"/><circle r="6" fill="#ffb8d4"/></g>
+          <g class="c-star" onclick="tapStar(2)" transform="translate(295,165)"><circle r="16" fill="rgba(245,215,153,0.16)"/><circle r="6" fill="#fff2ce"/></g>
+          <g class="c-star" onclick="tapStar(3)" transform="translate(370,62)"><circle r="20" fill="rgba(245,215,153,0.26)"/><circle r="8" fill="#ffffff"/></g>
+          <g class="c-star" onclick="tapStar(4)" transform="translate(445,165)"><circle r="16" fill="rgba(245,215,153,0.16)"/><circle r="6" fill="#fff2ce"/></g>
+          <g class="c-star" onclick="tapStar(5)" transform="translate(525,95)"><circle r="16" fill="rgba(255,94,148,0.2)"/><circle r="6" fill="#ffb8d4"/></g>
+          <g class="c-star" onclick="tapStar(6)" transform="translate(590,205)"><circle r="16" fill="rgba(245,215,153,0.16)"/><circle r="6" fill="#fff2ce"/></g>
+        </svg>
+      </div>
+      <div class="const-caption" id="constCaption">Tap any star to draw Garima's Royal Crown in the sky ✨</div>
+      <div class="action-row">
+        <button class="luxury-btn" onclick="completeConstellation()">Light Full Crown 👑</button>
+        <button class="luxury-btn" onclick="go(5)">Her Radiant Smile →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CH 5: Split Kinetic Typography -->
+  <section class="chapter" data-ch="5" data-title="HER RADIANCE" data-glow-a="rgba(255,112,150,0.2)" data-glow-b="rgba(255,204,128,0.16)">
+    <div class="ch-wrap split-smile">
+      <div class="smile-quote-box">
+        <div class="kicker">PURE SUNSHINE</div>
+        <h1 class="display-h">The Magic Of Her Smile</h1>
+        <p class="shayari" style="margin-top:14px">
+          "Chaand bhi sharma jaye, phool bhi khilna bhool jayein — jab Garima ek baar dil se muskura de."
+        </p>
+      </div>
+      <div>
+        <p class="prose" style="margin-bottom:14px">Tap any word below to see how it describes Garima:</p>
+        <div class="tag-cloud">
+          <button class="kinetic-tag" onclick="pickTrait(this, 'Effortless — You never have to try hard; your natural elegance shines all by itself.')">✨ Effortless</button>
+          <button class="kinetic-tag" onclick="pickTrait(this, 'Radiant — You light up every room and lift every mood just by walking in.')">🌟 Radiant</button>
+          <button class="kinetic-tag" onclick="pickTrait(this, 'Graceful — Poised, dignified, and timeless in every gesture and every word.')">🦢 Graceful</button>
+          <button class="kinetic-tag" onclick="pickTrait(this, 'Kind-Hearted — A genuinely warm soul who makes everyone around her feel respected.')">💖 Kind-Hearted</button>
+          <button class="kinetic-tag" onclick="pickTrait(this, 'Magnetic — There is a rare, calming energy in your presence that draws pure admiration.')">💫 Magnetic</button>
+          <button class="kinetic-tag" onclick="pickTrait(this, 'Unforgettable — Once someone knows Garima, ordinary never feels enough again.')">🌹 Unforgettable</button>
+        </div>
+        <div class="smile-note" id="smileNote">Tap a word above to celebrate that side of Garima ✨</div>
+        <button class="luxury-btn" style="margin-top:18px" onclick="go(6)">The Meaning Of Garima →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CH 6: G-A-R-I-M-A Accordion Pillars -->
+  <section class="chapter" data-ch="6" data-title="HER NAME" data-glow-a="rgba(245,215,153,0.18)" data-glow-b="rgba(200,90,180,0.16)">
+    <div class="ch-wrap" style="text-align:center">
+      <div class="kicker">INTERACTIVE · TAP EACH LETTER</div>
+      <h1 class="display-h">Every Letter Of GARIMA Means Magic</h1>
+      <div class="pillars" id="pillars">
+        <div class="pillar open" onclick="openPillar(this)" role="button" tabindex="0"><div class="pillar-char">G</div><div class="pillar-detail"><div class="pillar-word">Graceful</div><div class="pillar-desc">Dignity and elegance flow naturally in everything you do.</div></div></div>
+        <div class="pillar" onclick="openPillar(this)" role="button" tabindex="0"><div class="pillar-char">A</div><div class="pillar-detail"><div class="pillar-word">Admirable</div><div class="pillar-desc">Your charm, warmth, and pure character win every heart effortlessly.</div></div></div>
+        <div class="pillar" onclick="openPillar(this)" role="button" tabindex="0"><div class="pillar-char">R</div><div class="pillar-detail"><div class="pillar-word">Radiant</div><div class="pillar-desc">Bright as morning gold and serene as midnight moonlight.</div></div></div>
+        <div class="pillar" onclick="openPillar(this)" role="button" tabindex="0"><div class="pillar-char">I</div><div class="pillar-detail"><div class="pillar-word">Irreplaceable</div><div class="pillar-desc">Truly one in a billion — there is no second Garima anywhere.</div></div></div>
+        <div class="pillar" onclick="openPillar(this)" role="button" tabindex="0"><div class="pillar-char">M</div><div class="pillar-detail"><div class="pillar-word">Magical</div><div class="pillar-desc">You turn ordinary seconds into memories people cherish forever.</div></div></div>
+        <div class="pillar" onclick="openPillar(this)" role="button" tabindex="0"><div class="pillar-char">A</div><div class="pillar-detail"><div class="pillar-word">Alluring</div><div class="pillar-desc">A timeless beauty that glows both outside and from within.</div></div></div>
+      </div>
+      <button class="luxury-btn" style="margin-top:22px" onclick="go(7)">Unseal Royal Letter 💌</button>
+    </div>
+  </section>
+
+  <!-- CH 7: Wax-Sealed Royal Scroll -->
+  <section class="chapter" data-ch="7" data-title="ROYAL LETTER" data-glow-a="rgba(181,19,78,0.2)" data-glow-b="rgba(245,215,153,0.16)">
+    <div class="ch-wrap scroll-stage">
+      <div class="kicker">TAP THE WAX SEAL TO UNROLL</div>
+      <h1 class="display-h">A Royal Note For Garima</h1>
+      <div style="margin:18px 0">
+        <button class="wax-seal-btn" id="waxSeal" onclick="breakSeal()" aria-label="Break wax seal to read letter">G</button>
+      </div>
+      <div class="royal-scroll" id="royalScroll">
+        <div class="script-h" style="font-size:44px;margin-bottom:8px">Dearest Garima,</div>
+        <p class="prose">In a hurried world where people rarely pause to appreciate true beauty, this letter is simply a quiet tribute to you.</p>
+        <p class="prose" style="margin-top:10px">Your smile carries warmth, your eyes carry kindness, and your presence carries a rare elegance that never fades. Wherever life takes you, never forget how genuinely extraordinary and admired you are.</p>
+        <p class="shayari" style="margin-top:14px;color:var(--gold-bright)">"Tum sirf khoobsurat nahi ho Garima — tum ek khoobsurat ehsaas ho." 🌹</p>
+      </div>
+      <button class="luxury-btn" style="margin-top:20px" onclick="go(8)">Play Her Melody 🎶</button>
+    </div>
+  </section>
+
+  <!-- CH 8: Rose-Gold Vinyl Turntable -->
+  <section class="chapter" data-ch="8" data-title="HER MELODY" data-glow-a="rgba(255,94,148,0.18)" data-glow-b="rgba(120,80,255,0.16)">
+    <div class="ch-wrap vinyl-layout">
+      <div class="turntable" id="turntableWrap">
+        <div class="vinyl-disc" id="vinylDisc" onclick="toggleVinyl()" title="Tap to spin/pause">
+          <div class="vinyl-label">Garima</div>
+        </div>
+        <svg class="tonearm" viewBox="0 0 80 140" aria-hidden="true">
+          <circle cx="56" cy="18" r="10" fill="#f5d799" stroke="#fff2ce" stroke-width="2"/>
+          <path d="M56 18 L46 98 L24 124" fill="none" stroke="#f5d799" stroke-width="4" stroke-linecap="round"/>
+          <rect x="16" y="118" width="14" height="10" rx="2" fill="#ff5e94" transform="rotate(35 23 123)"/>
+        </svg>
+      </div>
+      <div>
+        <div class="kicker">INTERACTIVE · PICK A TRACK</div>
+        <h1 class="display-h">The Melody Of Your Presence</h1>
+        <div class="track-list">
+          <button class="track-btn active" onclick="selectTrack(this, 0)"><span>01 · Teri Muskaan</span><span>▶</span></button>
+          <button class="track-btn" onclick="selectTrack(this, 1)"><span>02 · Teri Aankhein</span><span>▶</span></button>
+          <button class="track-btn" onclick="selectTrack(this, 2)"><span>03 · Teri Sadgi</span><span>▶</span></button>
+          <button class="track-btn" onclick="selectTrack(this, 3)"><span>04 · Teri Hasi</span><span>▶</span></button>
+        </div>
+        <div class="track-lyric" id="trackLyric">"Hawaon mein khushboo ghulti hai tere naam se, phoolon ne bhi seekha hai khilna teri muskaan se." 🎶</div>
+        <button class="luxury-btn" style="margin-top:12px" onclick="go(9)">Scan Her Radiance ⚡</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CH 9: Radiance Radar Scanner -->
+  <section class="chapter" data-ch="9" data-title="RADIANCE SCAN" data-glow-a="rgba(126,232,250,0.16)" data-glow-b="rgba(245,215,153,0.18)">
+    <div class="ch-wrap" style="text-align:center">
+      <div class="kicker">INTERACTIVE · AURA MEASUREMENT</div>
+      <h1 class="display-h">Measuring Garima's Magic</h1>
+      <div class="radar-shell">
+        <div class="radar-gauge">
+          <svg viewBox="0 0 160 160">
+            <defs>
+              <linearGradient id="radarGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#ff5e94"/>
+                <stop offset="50%" stop-color="#f5d799"/>
+                <stop offset="100%" stop-color="#7ee8fa"/>
+              </linearGradient>
+            </defs>
+            <circle class="radar-track" cx="80" cy="80" r="70"/>
+            <circle class="radar-arc" id="radarArc" cx="80" cy="80" r="70"/>
+          </svg>
+          <div class="radar-num" id="radarNum">0%</div>
+        </div>
+        <button class="luxury-btn" id="radarBtn" onclick="runRadar()">Scan Garima's Magic ⚡</button>
+        <div class="badge-grid" id="badgeGrid">
+          <div class="rating-pill">Smile Radiance<b>Infinite ✨</b></div>
+          <div class="rating-pill">Elegance &amp; Grace<b>1000% 👑</b></div>
+          <div class="rating-pill">Heart Purity<b>24K Pure Gold 💛</b></div>
+          <div class="rating-pill">Rarity Index<b>1 in a Billion 💎</b></div>
+        </div>
+      </div>
+      <button class="luxury-btn" style="margin-top:18px" onclick="go(10)">Spin Diamond Prism 💎</button>
+    </div>
+  </section>
+
+  <!-- CH 10: Diamond Prism Kaleidoscope -->
+  <section class="chapter" data-ch="10" data-title="DIAMOND PRISM" data-glow-a="rgba(245,215,153,0.18)" data-glow-b="rgba(126,232,250,0.15)">
+    <div class="ch-wrap prism-stage">
+      <div class="kicker">INTERACTIVE · TAP THE DIAMOND TO SPIN</div>
+      <h1 class="display-h">Mirror Of Endless Praises</h1>
+      <svg class="prism-gem" id="prismGem" viewBox="0 0 140 140" onclick="spinPrism()" role="button" tabindex="0" aria-label="Spin diamond prism for another compliment">
+        <defs>
+          <linearGradient id="pGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#fff8e3"/>
+            <stop offset="45%" stop-color="#ff85b3"/>
+            <stop offset="100%" stop-color="#f5d799"/>
+          </linearGradient>
+        </defs>
+        <polygon points="70,8 126,52 70,132 14,52" fill="url(#pGrad)" fill-opacity="0.28" stroke="#f5d799" stroke-width="2.2"/>
+        <polygon points="70,8 98,52 70,132 42,52" fill="rgba(255,255,255,0.18)" stroke="rgba(255,240,199,0.7)" stroke-width="1.2"/>
+        <line x1="14" y1="52" x2="126" y2="52" stroke="#fff2ce" stroke-width="1.4"/>
+      </svg>
+      <div class="prism-quote-card">
+        <div class="shayari" id="prismQuote">"Garima, your grace speaks softly yet leaves the loudest impression in every room." ✨</div>
+        <div style="margin-top:8px;font-size:11px;letter-spacing:2.5px;color:var(--gold)" id="prismCount">PRAISE 1 OF 10</div>
+      </div>
+      <div class="action-row">
+        <button class="luxury-btn" onclick="spinPrism()">Next Praise 💎</button>
+        <button class="luxury-btn" onclick="go(11)">Lantern Festival 🏮</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CH 11: Interactive Sky Lantern Festival -->
+  <section class="chapter" data-ch="11" data-title="SKY LANTERNS" data-glow-a="rgba(255,168,76,0.18)" data-glow-b="rgba(104,76,220,0.18)">
+    <div class="ch-wrap" style="text-align:center">
+      <div class="kicker">INTERACTIVE · TAP ANYWHERE IN THE SKY</div>
+      <h1 class="display-h">Release Golden Lanterns For Garima</h1>
+      <div class="sky-field" id="skyField" onclick="releaseLantern(event)" role="button" tabindex="0" aria-label="Tap sky to release a golden lantern for Garima">
+        <div class="sky-prompt" id="skyPrompt">TAP THE NIGHT SKY TO RELEASE A WISH LANTERN 🏮 (0 RELEASED)</div>
+      </div>
+      <button class="luxury-btn" style="margin-top:16px" onclick="go(12)">Her Rose Garden 🌹</button>
+    </div>
+  </section>
+
+  <!-- CH 12: Interactive Rose Garden -->
+  <section class="chapter" data-ch="12" data-title="ROSE GARDEN" data-glow-a="rgba(220,40,95,0.2)" data-glow-b="rgba(245,215,153,0.16)">
+    <div class="ch-wrap" style="text-align:center">
+      <div class="kicker">INTERACTIVE · TAP EACH ROSE TO BLOOM</div>
+      <h1 class="display-h">Six Roses For Garima</h1>
+      <div class="rose-grid">
+        <div class="rose-tile" onclick="bloomRose(this, 0)" role="button" tabindex="0"><span class="rose-icon">🌹</span><div class="rose-line">Tap to bloom 🌹</div></div>
+        <div class="rose-tile" onclick="bloomRose(this, 1)" role="button" tabindex="0"><span class="rose-icon">🌹</span><div class="rose-line">Tap to bloom 🌹</div></div>
+        <div class="rose-tile" onclick="bloomRose(this, 2)" role="button" tabindex="0"><span class="rose-icon">🌹</span><div class="rose-line">Tap to bloom 🌹</div></div>
+        <div class="rose-tile" onclick="bloomRose(this, 3)" role="button" tabindex="0"><span class="rose-icon">🌹</span><div class="rose-line">Tap to bloom 🌹</div></div>
+        <div class="rose-tile" onclick="bloomRose(this, 4)" role="button" tabindex="0"><span class="rose-icon">🌹</span><div class="rose-line">Tap to bloom 🌹</div></div>
+        <div class="rose-tile" onclick="bloomRose(this, 5)" role="button" tabindex="0"><span class="rose-icon">🌹</span><div class="rose-line">Tap to bloom 🌹</div></div>
+      </div>
+      <button class="luxury-btn" style="margin-top:20px" onclick="go(13)">Final Shayari 🌹</button>
+    </div>
+  </section>
+
+  <!-- CH 13: Theatrical Spotlight Shayari -->
+  <section class="chapter" data-ch="13" data-title="DUA FOR GARIMA" data-glow-a="rgba(255,94,148,0.18)" data-glow-b="rgba(245,215,153,0.18)">
+    <div class="ch-wrap">
+      <div class="spotlight-card">
+        <div class="kicker">A HEARTFELT BLESSING</div>
+        <div class="script-h" style="margin-bottom:10px">Hamesha Chamakti Raho</div>
+        <p class="shayari">
+          "Har subah tumhare liye nayi roshni laaye,<br>
+          Har shaam tumhare chehre par sukoon sajaaye,<br>
+          Duniya ki saari khushiyan milein tumhe Garima,<br>
+          Tum jaisi khoobsurat rooh par bas khuda ki rehmat baras jaaye." 🌹
+        </p>
+        <p class="prose" style="margin-top:16px;color:var(--gold-bright)">May your life always shine as brightly and gracefully as you do.</p>
+        <button class="luxury-btn" style="margin-top:22px" onclick="go(14)">Grand Finale 🎆</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CH 14: Grand Interactive Fireworks Finale -->
+  <section class="chapter" data-ch="14" data-title="GRAND FINALE" data-glow-a="rgba(245,215,153,0.22)" data-glow-b="rgba(255,94,148,0.22)">
+    <div class="ch-wrap finale-wrap">
+      <div class="finale-crown">👑</div>
+      <div class="kicker">RARE · RADIANT · UNFORGETTABLE</div>
+      <div class="finale-big">GARIMA</div>
+      <p class="shayari" style="max-width:650px;margin:12px auto">
+        "Sitaaron se bhari raat mein chaand jaisi ho tum,<br>
+        Tareef ke har lafz se bhi kahin zyada haseen —<br>
+        Garima, khuda ke sabse pyaare inaam jaisi ho tum." ✨
+      </p>
+      <p class="prose" style="margin-top:8px;color:var(--gold)">Tap anywhere in the sky to launch golden heart fireworks for Garima! 🎆</p>
+      <div class="action-row">
+        <button class="luxury-btn" onclick="launchBigSalvo()">Fireworks Salvo 🎆</button>
+        <button class="luxury-btn" onclick="replayAll()">Relive From The Arrow 💘</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script src="./js/app.js" defer></script>
+</body>
+</html>
